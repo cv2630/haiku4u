@@ -18,6 +18,7 @@
         </p>
 
         <button id="random-btn">Pick Random Entry</button>
+        <button id="show-all-btn">Show All</button>
 
         <div id="content-container">
         <h3>12/9/2026</h3>
@@ -50,6 +51,7 @@
 <script>
   const container = document.getElementById('content-container');
   const randomBtn = document.getElementById('random-btn');
+  const showAllBtn = document.getElementById('show-all-btn');
 
   const entries = [];
   let currentEntry = [];
@@ -82,6 +84,13 @@
 
     chosenEntry.forEach((el) => (el.style.display = ''));
   });
+
+  showAllBtn.addEventListener('click', () => {
+  entries.forEach((group) => {
+    group.forEach((el) => (el.style.display = ''));
+  });
+});
+
 </script>
 </body>
 </html>
