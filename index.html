@@ -8,8 +8,8 @@
     <h1><b>haiku4u</b></h1>
   </header>
   <h2>🌌 Hello! I'm Vincent Chen. 🌌</h2>
-    <p>I'm a current student hoping to study 
-        literature one day. I enjoy writing
+    <p>I'm a current undergraduate planning to study 
+        literature. I enjoy writing
         and I've made this HTML site to host my haikus.
         </p>
         <p>
@@ -17,6 +17,9 @@
         <p>-- VC
         </p>
 
+        <button id="random-btn">Pick Random Entry</button>
+
+        <div id="content-container">
         <h3>12/9/2026</h3>
         <h4>an end to shakespeare</h4>
         <p>i am exalted</p>
@@ -42,5 +45,43 @@
 <p>i hope you are doing well</p>
 <p>don’t forget, okay?</p>
 
+</div>
+
+<script>
+  const container = document.getElementById('content-container');
+  const randomBtn = document.getElementById('random-btn');
+
+  const entries = [];
+  let currentEntry = [];
+
+  Array.from(container.children).forEach((el) => {
+    if (el.tagName === 'H4') {
+      if (currentEntry.length > 0) {
+        entries.push(currentEntry);
+      }
+
+      currentEntry = [el];
+    } else if (currentEntry.length > 0) {
+      currentEntry.push(el);
+    }
+  });
+
+  if (currentEntry.length > 0) {
+    entries.push(currentEntry);
+  }
+
+  randomBtn.addEventListener('click', () => { //pick random entry
+    if (entries.length === 0) return;
+
+    const randomIndex = Math.floor(Math.random() * entries.length);
+    const chosenEntry = entries[randomIndex];
+
+    entries.forEach((group) => {
+      group.forEach((el) => (el.style.display = 'none'));
+    });
+
+    chosenEntry.forEach((el) => (el.style.display = ''));
+  });
+</script>
 </body>
 </html>
